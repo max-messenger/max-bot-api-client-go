@@ -12,13 +12,15 @@ import (
 	"runtime"
 	"runtime/debug"
 	"time"
+
+	"github.com/max-messenger/max-bot-api-client-go/v3/model"
 )
 
 const (
 	headerInfoClientName    = "X-Max-Client-Name"
 	headerInfoClientVersion = "X-Max-Client-Version"
 	headerInfoClientRuntime = "X-Max-Client-Runtime"
-	headerInfoClientNameVal = "github.com/max-messenger/max-bot-api-client-go/v2"
+	headerInfoClientNameVal = "github.com/max-messenger/max-bot-api-client-go/v3"
 )
 
 type HttpClient interface {
@@ -31,6 +33,7 @@ type client struct {
 	httpClient  HttpClient
 	pollPause   time.Duration
 	pollTimeout time.Duration
+	updateTypes []model.UpdateType
 	libVersion  string
 	goVersion   string
 }

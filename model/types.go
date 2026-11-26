@@ -68,15 +68,6 @@ const (
 	ActionMarkSeen     SenderAction = "mark_seen"
 )
 
-// Deprecated: не поддерживается, всегда используется default
-type Intent string
-
-const (
-	IntentPositive Intent = "positive"
-	IntentNegative Intent = "negative"
-	IntentDefault  Intent = "default"
-)
-
 type UpdateType string
 
 const (
@@ -98,6 +89,8 @@ const (
 	UpdateCommentCreated   UpdateType = "comment_created"
 	UpdateCommentEdited    UpdateType = "comment_edited"
 	UpdateCommentRemoved   UpdateType = "comment_removed"
+
+	UpdateBotAdminPermissionsChanged UpdateType = "bot_admin_permissions_changed"
 )
 
 type MarkupType string
@@ -139,11 +132,4 @@ const (
 	AttachInlineKeyboard AttachmentType = "inline_keyboard"
 	AttachLocation       AttachmentType = "location"
 	AttachShare          AttachmentType = "share"
-)
-
-type VideoType string
-
-const (
-	VideoTypeRegular      VideoType = "video"
-	VideoTypeVideoMessage VideoType = "video_message"
 )

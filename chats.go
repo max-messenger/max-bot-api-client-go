@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/max-messenger/max-bot-api-client-go/v2/model"
+	"github.com/max-messenger/max-bot-api-client-go/v3/model"
 )
 
 type Chats struct {
@@ -118,7 +118,7 @@ func (c *Chats) GetMembers(ctx context.Context, chatID, marker, count int64, use
 	return
 }
 
-func (c *Chats) AddMembers(ctx context.Context, chatID int64, userIDs []int64) (res model.SimpleQueryResult, err error) {
+func (c *Chats) AddMembers(ctx context.Context, chatID int64, userIDs []int64) (res model.ModifyMembersResult, err error) {
 	data := model.UserIdsList{
 		UserIds: userIDs,
 	}

@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/suite"
 
-	"github.com/max-messenger/max-bot-api-client-go/v2/model"
+	"github.com/max-messenger/max-bot-api-client-go/v3/model"
 )
 
 func TestBots(t *testing.T) {
@@ -30,6 +30,7 @@ func (t *botsTest) TestInfoSuccess() {
 	info := model.BotInfo{
 		UserID:           123123123,
 		FirstName:        "unit bot",
+		LastName:         "bot lastname",
 		Username:         "test-bot",
 		IsBot:            true,
 		LastActivityTime: 1774677196913,

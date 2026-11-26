@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/max-messenger/max-bot-api-client-go/v2/model"
+	"github.com/max-messenger/max-bot-api-client-go/v3/model"
 )
 
 type Bots struct {
@@ -22,16 +22,6 @@ func (b *Bots) GetMyInfo(ctx context.Context) (info model.BotInfo, err error) {
 	err = b.client.raw(ctx, http.MethodGet, pathMe, nil, nil, &info)
 	if err != nil {
 		err = fmt.Errorf(`GetMyInfo: %w`, err)
-	}
-
-	return
-}
-
-// Deprecated: use PatchCommands
-func (b *Bots) EditMyInfo(ctx context.Context, botPath model.BotPatch) (info model.BotInfo, err error) {
-	err = b.client.raw(ctx, http.MethodPatch, pathMe, nil, botPath, &info)
-	if err != nil {
-		err = fmt.Errorf(`EditMyInfo: %w`, err)
 	}
 
 	return
