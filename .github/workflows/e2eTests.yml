@@ -1,0 +1,38 @@
+name: unitTests
+
+on:
+  push:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 5
+    environment: e2e
+    env:
+      BOT_TOKEN_ALPHA: ${{ secrets.BOT_TOKEN_ALPHA }}
+      E2E_TEST_ENABLED: ${{ vars.E2E_TEST_ENABLED }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          cache: true
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Verify dependencies
+        run: go mod verify
+
+      - name: Build
+        run: go build ./...
+
+      - name: Run tests
+        run: go test -v ./tests/...
