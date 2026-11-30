@@ -26,7 +26,7 @@ func TestMain(m *testing.M) {
 
 	envs := []string{
 		envBotTokenAlpha,
-		envBotTokenBetta,
+		//envBotTokenBetta,
 	}
 
 	for _, env := range envs {
@@ -41,7 +41,6 @@ func TestMain(m *testing.M) {
 
 type httpClient struct {
 	client *http.Client
-	body   []byte
 }
 
 func newHttpClient() *httpClient {
@@ -64,7 +63,6 @@ func (c *httpClient) Do(req *http.Request) (*http.Response, error) {
 	bodyBytes, _ := io.ReadAll(response.Body)
 	response.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
 
-	c.body = bodyBytes
 	log.Printf("response: %s %d", response.Status, response.StatusCode)
 
 	return response, nil
