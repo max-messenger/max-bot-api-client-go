@@ -1,4 +1,4 @@
-name: unitTests
+name: e2eTests
 
 on:
   push:
