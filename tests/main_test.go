@@ -14,10 +14,14 @@ import (
 const (
 	envBotTokenAlpha = "BOT_TOKEN_ALPHA"
 	envBotTokenBetta = "BOT_TOKEN_BETTA"
+	envWebhookURL    = "FOR_TEST_WEBHOOK_URL"
+	envWebhookSecret = "FOR_TEST_WEBHOOK_SECRET"
 )
 
 var (
-	botTokenAlpha = os.Getenv(envBotTokenAlpha)
+	botTokenAlpha    = os.Getenv(envBotTokenAlpha)
+	botWebhookUrl    = os.Getenv(envWebhookURL)
+	botWebhookSecret = os.Getenv(envWebhookSecret)
 )
 
 func TestMain(m *testing.M) {
@@ -28,6 +32,8 @@ func TestMain(m *testing.M) {
 	envs := []string{
 		envBotTokenAlpha,
 		//envBotTokenBetta,
+		envWebhookURL,
+		envWebhookSecret,
 	}
 
 	for _, env := range envs {
@@ -56,7 +62,7 @@ func newHttpClient() *httpClient {
 }
 
 func (c *httpClient) Do(req *http.Request) (*http.Response, error) {
-	log.Printf("request: %s %s", req.Method, req.URL)
+	log.Printf("request: %s %s://%s%s", req.Method, req.URL.Scheme, req.URL.Host, req.URL.Path)
 	response, err := c.client.Do(req)
 	if err != nil {
 		log.Printf("request error: %s", err)

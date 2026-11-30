@@ -10,17 +10,17 @@ import (
 )
 
 func TestBots(t *testing.T) {
-	suite.Run(t, new(botsTest))
+	suite.Run(t, new(testBots))
 }
 
-type botsTest struct {
+type testBots struct {
 	suite.Suite
 
 	httpMW *httpClient
 	api    *maxbot.Api
 }
 
-func (t *botsTest) SetupTest() {
+func (t *testBots) SetupTest() {
 	t.httpMW = newHttpClient()
 	api, err := maxbot.NewApi(botTokenAlpha, maxbot.WithHTTPClient(t.httpMW))
 	t.Require().NoError(err)
@@ -28,7 +28,7 @@ func (t *botsTest) SetupTest() {
 	t.api = api
 }
 
-func (t *botsTest) TestBotInfo() {
+func (t *testBots) TestBotInfo() {
 	commands := []model.BotCommand{
 		{Name: "start", Description: "знакомое сообщение"},
 		{Name: "chats", Description: "id групп, где есть бот"},
