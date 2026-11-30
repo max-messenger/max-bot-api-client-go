@@ -27,12 +27,6 @@ func (c *Chats) EditChat(ctx context.Context, chatID int64, patch model.ChatPatc
 	return
 }
 
-func (c *Chats) DeleteChat(ctx context.Context, chatID int64) (res model.SimpleQueryResult, err error) {
-	err = c.client.raw(ctx, http.MethodDelete, fmt.Sprintf(formatPathChatsID, chatID), nil, nil, &res)
-
-	return
-}
-
 func (c *Chats) SendAction(ctx context.Context, chatID int64, action model.SenderAction) (res model.SimpleQueryResult, err error) {
 	err = c.client.raw(ctx, http.MethodPost, fmt.Sprintf(formatPathChatsActions, chatID), nil, model.ActionRequestBody{Action: action}, &res)
 
