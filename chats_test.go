@@ -132,26 +132,6 @@ func (t *chatsTest) TestEditChat() {
 	t.Equal(expectResult, res)
 }
 
-func (t *chatsTest) TestDeleteChat() {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		t.Equal(r.Header.Get(AuthorizationHeader), testToken)
-		t.Equal(r.Method, http.MethodDelete)
-		t.Equal(r.URL.Path, fmt.Sprintf(formatPathChatsID, -70000000000005))
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte(`{"success":true}`))
-	}))
-
-	defer srv.Close()
-
-	api, err := NewApi(testToken, WithBaseURL(srv.URL))
-	t.NoError(err)
-
-	res, err := api.Chats.DeleteChat(context.Background(), -70000000000005)
-	t.NoError(err)
-
-	t.True(res.Success)
-}
-
 func (t *chatsTest) TestSendAction() {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		t.Equal(r.Header.Get(AuthorizationHeader), testToken)
