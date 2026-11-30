@@ -1,4 +1,4 @@
-name: unitTests
+name: goTests
 
 on:
   push:
