@@ -131,7 +131,7 @@ func (t *chatsTest) TestEditChat() {
 
 	t.Equal(expectResult, res)
 }
-
+g
 func (t *chatsTest) TestSendAction() {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		t.Equal(r.Header.Get(AuthorizationHeader), testToken)
