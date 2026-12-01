@@ -22,6 +22,7 @@ const (
 
 const (
 	pathMe            = "/me"
+	pathTestOnlySchemaSyncDiagnostics = "/test-only/schema-sync-diagnostics"
 	pathMeCommands    = "/me/commands"
 	pathAnswers       = "/answers"
 	pathUpdates       = "/updates"
@@ -57,6 +58,7 @@ const (
 	paramBlock      = "block"
 	paramChatID     = "chat_id"
 	paramUserID     = "user_id"
+	paramTestToken  = "test_token"
 	paramUserIDs    = "user_ids"
 	paramMessageID  = "message_id"
 	paramMessageIDs = "message_ids"
@@ -70,6 +72,7 @@ const (
 	paramAfter              = "after"
 	paramTo                 = "to"
 	paramCount              = "count"
+	// Deprecated: удалено из схемы API 0.0.34
 	paramFrom               = "from"
 	paramLimit              = "limit"
 	paramTimeout            = "timeout"

@@ -25,6 +25,7 @@ type BotsAPI interface {
 	// Deprecated: use PatchCommands
 	EditMyInfo(ctx context.Context, patch model.BotPatch) (model.BotInfo, error)
 	PatchCommands(ctx context.Context, botPatch model.BotPatchCommands) (model.BotPatchCommands, error)
+	GetTestOnlySchemaSyncDiagnostics(ctx context.Context, testToken string) (model.SimpleQueryResult, error)
 }
 
 type ChatsAPI interface {
