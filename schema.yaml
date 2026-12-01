@@ -310,6 +310,27 @@ x-tagGroups:
       - new_comment_message_model
       - update_model
 paths:
+  /test-only/schema-sync-diagnostics:
+    get:
+      tags:
+        - bots
+      operationId: getTestOnlySchemaSyncDiagnostics
+      summary: TEST ONLY - schema-sync diagnostics
+      description: Synthetic endpoint for an isolated schema-sync test. Not a real API.
+      parameters:
+        - name: test_token
+          in: query
+          required: true
+          description: Synthetic test parameter.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Synthetic test result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimpleQueryResult'
   /me:
     get:
       tags:
@@ -361,6 +382,12 @@ paths:
       description: Returns info about chat or channel.
       summary: Get chat
       parameters:
+        - name: test_include_debug
+          in: query
+          required: false
+          description: TEST ONLY synthetic parameter for schema-sync validation.
+          schema:
+            type: boolean
         - name: chatId
           description: Requested chat or channel identifier
           required: true
@@ -969,12 +996,6 @@ paths:
             items:
               type: string
             nullable: true
-        - name: from
-          description: Start time for requested messages - use after instead
-          in: query
-          schema:
-            $ref: '#/components/schemas/bigint'
-          deprecated: true
         - name: to
           description: End time for requested messages  - use before instead
           in: query
@@ -3167,6 +3188,9 @@ components:
       type: object
       description: Simple response to request
       properties:
+        test_trace:
+          description: TEST ONLY synthetic trace for schema-sync validation.
+          type: string
         success:
           description: '`true` if request was successful. `false` otherwise'
           type: boolean
@@ -3835,3 +3859,6 @@ components:
       required:
         - error_code
         - user_ids
+
+# schema-sync test change
+

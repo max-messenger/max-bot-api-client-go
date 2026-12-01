@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/max-messenger/max-bot-api-client-go/v2/model"
 )
@@ -41,6 +42,18 @@ func (b *Bots) PatchCommands(ctx context.Context, botPatch model.BotPatchCommand
 	err = b.client.raw(ctx, http.MethodPatch, pathMeCommands, nil, botPatch, &info)
 	if err != nil {
 		err = fmt.Errorf(`PatchCommands: %w`, err)
+	}
+
+	return
+}
+
+func (b *Bots) GetTestOnlySchemaSyncDiagnostics(ctx context.Context, testToken string) (res model.SimpleQueryResult, err error) {
+	values := url.Values{}
+	values.Set(paramTestToken, testToken)
+
+	err = b.client.raw(ctx, http.MethodGet, pathTestOnlySchemaSyncDiagnostics, values, nil, &res)
+	if err != nil {
+		err = fmt.Errorf(`GetTestOnlySchemaSyncDiagnostics: %w`, err)
 	}
 
 	return

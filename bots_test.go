@@ -143,3 +143,27 @@ func (t *botsTest) TestPatchCommandsError() {
 	)
 	t.EqualError(err, "PatchCommands: verify.token : Invalid access_token")
 }
+
+func (t *botsTest) TestGetTestOnlySchemaSyncDiagnostics() {
+	data, err := stabs.ReadFile("stabs/bots.diagnostics.ok.json")
+	t.NoError(err)
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		t.Equal(r.Header.Get(AuthorizationHeader), testToken)
+		t.Equal(r.Method, http.MethodGet)
+		t.Equal(r.URL.Path, pathTestOnlySchemaSyncDiagnostics)
+		t.Equal("tok", r.URL.Query().Get(paramTestToken))
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(data)
+	}))
+
+	defer srv.Close()
+
+	api, err := NewApi(testToken, WithBaseURL(srv.URL))
+	t.NoError(err)
+
+	res, err := api.Bots.GetTestOnlySchemaSyncDiagnostics(context.Background(), "tok")
+	t.NoError(err)
+
+	t.Equal(model.SimpleQueryResult{Success: true, TestTrace: "trace"}, res)
+}
