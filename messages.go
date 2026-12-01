@@ -15,6 +15,9 @@ type Messages struct {
 	client *client
 }
 
+// Параметр from удалён из схемы API 0.0.34 (ранее помечен deprecated).
+//
+// Deprecated: удалено из схемы API 0.0.34; параметр from может перестать приниматься сервером.
 func (m *Messages) GetMessages(ctx context.Context, chatID, from, to, count int64, messageIDs []string) (res model.MessageList, err error) {
 	values := url.Values{}
 	values.Set(paramChatID, strconv.FormatInt(chatID, 10))
