@@ -46,6 +46,7 @@ jobs:
     environment: e2e
     env:
       BOT_TOKEN_ALPHA: ${{ secrets.BOT_TOKEN_ALPHA }}
+      BOT_TOKEN_BETTA: ${{ secrets.BOT_TOKEN_BETTA }}
       FOR_TEST_WEBHOOK_SECRET: ${{ secrets.FOR_TEST_WEBHOOK_SECRET }}
       E2E_TEST_ENABLED: ${{ vars.E2E_TEST_ENABLED }}
       FOR_TEST_WEBHOOK_URL: ${{ vars.FOR_TEST_WEBHOOK_URL }}
