@@ -19,6 +19,7 @@ const (
 	envWebhookSecret = "FOR_TEST_WEBHOOK_SECRET"
 	envChatId        = "CHAT_ID"
 	envChatTitle     = "CHAT_TITLE"
+	envChannelId     = "CHANNEL_ID"
 )
 
 var (
@@ -28,6 +29,7 @@ var (
 	vBotWebhookSecret = os.Getenv(envWebhookSecret)
 	vChatId, _        = strconv.ParseInt(os.Getenv(envChatId), 10, 64)
 	vChatTitle        = os.Getenv(envChatTitle)
+	vChannelId, _     = strconv.ParseInt(os.Getenv(envChannelId), 10, 64)
 )
 
 func TestMain(m *testing.M) {
@@ -42,6 +44,7 @@ func TestMain(m *testing.M) {
 		envWebhookSecret,
 		envChatId,
 		envChatTitle,
+		envChannelId,
 	}
 
 	for _, env := range envs {

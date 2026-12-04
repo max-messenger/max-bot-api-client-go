@@ -51,6 +51,7 @@ jobs:
       E2E_TEST_ENABLED: ${{ vars.E2E_TEST_ENABLED }}
       FOR_TEST_WEBHOOK_URL: ${{ vars.FOR_TEST_WEBHOOK_URL }}
       CHAT_ID: ${{ vars.CHAT_ID }}
+      CHANNEL_ID: ${{ vars.CHANNEL_ID }}
       CHAT_TITLE: ${{ vars.CHAT_TITLE }}
     runs-on: ubuntu-latest
 
