@@ -49,6 +49,7 @@ jobs:
       FOR_TEST_WEBHOOK_SECRET: ${{ secrets.FOR_TEST_WEBHOOK_SECRET }}
       E2E_TEST_ENABLED: ${{ vars.E2E_TEST_ENABLED }}
       FOR_TEST_WEBHOOK_URL: ${{ vars.FOR_TEST_WEBHOOK_URL }}
+      CHAT_ID: ${{ vars.CHAT_ID }}
     runs-on: ubuntu-latest
 
     steps:

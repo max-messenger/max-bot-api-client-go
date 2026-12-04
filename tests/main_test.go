@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -16,12 +17,17 @@ const (
 	envBotTokenBetta = "BOT_TOKEN_BETTA"
 	envWebhookURL    = "FOR_TEST_WEBHOOK_URL"
 	envWebhookSecret = "FOR_TEST_WEBHOOK_SECRET"
+	envChatId        = "CHAT_ID"
+	envChatTitle     = "CHAT_TITLE"
 )
 
 var (
-	botTokenAlpha    = os.Getenv(envBotTokenAlpha)
-	botWebhookUrl    = os.Getenv(envWebhookURL)
-	botWebhookSecret = os.Getenv(envWebhookSecret)
+	vBotTokenAlpha    = os.Getenv(envBotTokenAlpha)
+	vBotTokenBetta    = os.Getenv(envBotTokenBetta)
+	vBotWebhookUrl    = os.Getenv(envWebhookURL)
+	vBotWebhookSecret = os.Getenv(envWebhookSecret)
+	vChatId, _        = strconv.ParseInt(os.Getenv(envChatId), 10, 64)
+	vChatTitle        = os.Getenv(envChatTitle)
 )
 
 func TestMain(m *testing.M) {
@@ -31,9 +37,11 @@ func TestMain(m *testing.M) {
 
 	envs := []string{
 		envBotTokenAlpha,
-		//envBotTokenBetta,
+		envBotTokenBetta,
 		envWebhookURL,
 		envWebhookSecret,
+		envChatId,
+		envChatTitle,
 	}
 
 	for _, env := range envs {

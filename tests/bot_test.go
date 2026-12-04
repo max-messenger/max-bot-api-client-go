@@ -22,7 +22,7 @@ type testBots struct {
 
 func (t *testBots) SetupTest() {
 	t.httpMW = newHttpClient()
-	api, err := maxbot.NewApi(botTokenAlpha, maxbot.WithHTTPClient(t.httpMW))
+	api, err := maxbot.NewApi(vBotTokenAlpha, maxbot.WithHTTPClient(t.httpMW))
 	t.Require().NoError(err)
 
 	t.api = api

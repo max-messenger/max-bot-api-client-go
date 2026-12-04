@@ -22,7 +22,7 @@ type testSubscriptions struct {
 
 func (t *testSubscriptions) SetupTest() {
 	t.httpMW = newHttpClient()
-	api, err := maxbot.NewApi(botTokenAlpha, maxbot.WithHTTPClient(t.httpMW))
+	api, err := maxbot.NewApi(vBotTokenAlpha, maxbot.WithHTTPClient(t.httpMW))
 	t.Require().NoError(err)
 
 	t.api = api
@@ -30,7 +30,7 @@ func (t *testSubscriptions) SetupTest() {
 
 func (t *testSubscriptions) TestBotInfo() {
 	sb := model.Subscription{
-		URL:         botWebhookUrl,
+		URL:         vBotWebhookUrl,
 		UpdateTypes: []string{string(model.UpdateChatTitleChanged)},
 	}
 
@@ -39,7 +39,7 @@ func (t *testSubscriptions) TestBotInfo() {
 	t.Require().NoError(err)
 	t.Require().Empty(info.Subscriptions)
 
-	res, err := t.api.Subscriptions.Subscribe(ctx, botWebhookUrl, botWebhookSecret, sb.UpdateTypes)
+	res, err := t.api.Subscriptions.Subscribe(ctx, vBotWebhookUrl, vBotWebhookSecret, sb.UpdateTypes)
 	t.Require().NoError(err)
 	t.Require().True(res.Success)
 
@@ -53,7 +53,7 @@ func (t *testSubscriptions) TestBotInfo() {
 		t.Require().Equal(s.UpdateTypes, sb.UpdateTypes)
 	}
 
-	res, err = t.api.Subscriptions.Unsubscribe(ctx, botWebhookUrl)
+	res, err = t.api.Subscriptions.Unsubscribe(ctx, vBotWebhookUrl)
 	t.Require().NoError(err)
 	t.Require().True(res.Success)
 
