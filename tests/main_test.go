@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/tls"
+	"embed"
 	"io"
 	"log"
 	"net/http"
@@ -11,6 +12,9 @@ import (
 	"testing"
 	"time"
 )
+
+//go:embed all:upload
+var uploadStore embed.FS
 
 const (
 	envBotTokenAlpha = "BOT_TOKEN_ALPHA"
