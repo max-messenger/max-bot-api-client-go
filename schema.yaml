@@ -3167,6 +3167,9 @@ components:
       type: object
       description: Simple response to request
       properties:
+        test_service_pat_probe:
+          description: TEST ONLY synthetic field for the schema-sync publishing check.
+          type: boolean
         success:
           description: '`true` if request was successful. `false` otherwise'
           type: boolean
