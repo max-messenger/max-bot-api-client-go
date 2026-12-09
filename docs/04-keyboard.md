@@ -11,11 +11,11 @@
     keyboard.
         AddRow().   // 2-я строка с 3-мя кнопками
         AddLink("Открыть Max", "https://max.ru").
-        AddCallBack("Аудио", "audio").
-        AddCallBack("Видео", "video")
+        AddCallback("Аудио", "audio").
+        AddCallback("Видео", "video")
     keyboard.
         AddRow().   // 3-я строка с кнопкой
-        AddCallBack("Картинка", "picture")
+        AddCallback("Картинка", "picture")
 ```
 
 ## Типы кнопок
@@ -23,7 +23,7 @@
 ### Callback
 
 ```go
-func (k *KeyboardRow) AddCallBack(text string, payload string) *KeyboardRow
+func (k *KeyboardRow) AddCallback(text string, payload string) *KeyboardRow
 ```
 
 Добавляет callback-кнопку. При нажатии на неё сервер Max отправляет обновление `message_callback`.
@@ -39,7 +39,7 @@ func (k *KeyboardRow) AddLink(text, link string) *KeyboardRow
 ### RequestContact
 
 ```go
-func (k *KeyboardRow) AddCallBack(text string, payload string) *KeyboardRow
+func (k *KeyboardRow) AddContact(text string, payload string) *KeyboardRow
 ```
 
 Добавляет кнопку запроса контакта. При нажатии на неё боту будет отправлено сообщение с номером телефона, полным именем и почтой пользователя во вложении в формате `VCF`.
