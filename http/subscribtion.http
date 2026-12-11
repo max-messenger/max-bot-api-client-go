@@ -1,0 +1,27 @@
+### Получить текущие подписки
+GET {{ host }}/subscriptions
+Authorization: {{ token }}
+
+### Удалить подписку на определенный url
+DELETE {{ host }}/subscriptions?url={{ webhook }}
+Authorization: {{ token }}
+Content-Type: application/json
+
+### Создать/обновить подписку
+POST {{ host }}/subscriptions
+Authorization: {{ token }}
+Content-Type: application/json
+
+{
+  "url": "{{ webhook }}",
+  "secret": "{{secret}}",
+  "update_types": [
+    "user_added",
+    "bot_removed",
+    "bot_added",
+    "message_callback",
+    "message_created",
+    "chat_title_changed",
+    "user_removed"
+  ]
+}
